@@ -136,7 +136,7 @@ Das Projekt verwendet Dependency Locking, um deterministische und reproduzierbar
 
 ```bash
 # Lockfiles erstmalig erstellen oder bei Abhängigkeitsupdates aktualisieren:
-gradle dependencies --write-locks
+gradle build connectedDebugAndroidTest --dry-run --write-locks
 ```
 *(Speichert die exakten Versionen in `app/gradle.lockfile`).*
 
