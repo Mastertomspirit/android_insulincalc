@@ -58,10 +58,10 @@ Eine moderne, datenschutzorientierte und intuitive Android-App zur schnellen und
 
 ## 🛠️ Technische Details & Architektur
 
-* **Version**: `1.3.9` (VersionCode: `1030900`)
+* **Version**: `1.4.0` (VersionCode: `1040000`)
 * **Programmiersprachen**: Kotlin (UI / Compose & Async) & Java 25 (Core Domain & Backend-Logik)
 * **Java-Laufzeit / Toolchain**: Java 25 (LTS)
-* **Android Gradle Plugin (AGP)**: `9.5.1` (optimiert für Gradle 9.8.2)
+* **Android Gradle Plugin (AGP)**: `9.5.3` (optimiert für Gradle 9.9.2)
 * **UI-Framework**: Jetpack Compose mit Material Design 3 (M3)
 * **Architektur**: Clean MVVM (Model-View-ViewModel) mit unidirektionalem Datenfluss
 * **Lokale Persistenz & Sicherheit**: Android Room Database mit SQLCipher (`net.zetetic:sqlcipher-android:4.20.0`) und AndroidX Security Crypto (`1.1.0`)

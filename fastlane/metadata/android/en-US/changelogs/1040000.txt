@@ -1,0 +1,6 @@
+Insulin Calculator 1.4.0
+
+• Added a recovery dialog for corrupted databases or missing encryption keys (import backup, reset database, or close app).
+• Hardened fail-closed security checks for Android Keystore and SQLCipher key handling.
+• Clearing carbohydrate input now resets to an empty field instead of "0".
+• Improved overall app stability and reliability under the hood.
