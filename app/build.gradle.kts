@@ -30,18 +30,20 @@ android {
       minorApiLevel = 2
     }
   }
-  // The file name for the apk
-  base.archivesName.set("${defaultConfig.applicationId}_v${defaultConfig.versionName}")
 
   defaultConfig {
     applicationId = "network.spiritscorp.insulincalc"
     minSdk = 30
     targetSdk = 37
-    versionCode = 1030906
-    versionName = "1.3.9.6"
+    versionCode = 1030908
+    versionName = "1.3.9.8"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
+
+  // The file name for the apk
+  base.archivesName.set("${defaultConfig.applicationId}_v${defaultConfig.versionName}")
+
   lint {
     baseline = file("lint-baseline.xml")
   }

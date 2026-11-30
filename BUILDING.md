@@ -208,7 +208,7 @@ Das Projekt verwendet Gradle Dependency Locking (`dependencyLocking { lockAllCon
 * **Lockfiles erstellen oder aktualisieren:**
   Bei Hinzufügung neuer Bibliotheken oder Versionsupdates müssen die Lockfiles aktualisiert werden:
   ```bash
-  gradle dependencies --write-locks
+  gradle build connectedDebugAndroidTest --dry-run --write-locks
   ```
   *(Dadurch wird die Datei `app/gradle.lockfile` aktualisiert und die fixen Versionen werden im Git-Repository versioniert).*
 * **Nur eine einzelne Abhängigkeit aktualisieren:**

@@ -1,4 +1,4 @@
-InsulinRechner: Erstes F-Droid Release!
+Insulin Rechner: Erstes Release!
 
 Dein sicherer Begleiter für den Diabetes-Alltag:
 • KI-Assistent: Berechnet Kohlenhydrate & BE direkt aus Freitext-Mahlzeiten (Gemini KI).

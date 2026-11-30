@@ -1,4 +1,4 @@
-Insulin Calculator: Initial F-Droid Release!
+Insulin Calculator: Initial Release!
 
 Your secure, privacy-focused companion for daily diabetes management:
 • AI Assistant: Calculates carbs & bread units directly from natural language meals (Gemini AI).
