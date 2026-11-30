@@ -34,6 +34,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
@@ -72,9 +77,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import network.spiritscorp.insulincalc.R
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import network.spiritscorp.insulincalc.BuildConfig
@@ -104,17 +107,19 @@ internal fun AiConfigCard(
     var isExpanded by remember { mutableStateOf(false) }
 
     var selectedModel by remember { mutableStateOf(geminiAiModel) }
-    var apiKeyInput by remember { mutableStateOf(geminiApiKey) }
+    val apiKeyState = rememberTextFieldState(geminiApiKey)
     var showApiKey by remember { mutableStateOf(false) }
     var dropdownExpanded by remember { mutableStateOf(false) }
 
     // Sync state when Model or Api Key load from DB
     LaunchedEffect(geminiAiModel, geminiApiKey) {
         selectedModel = geminiAiModel
-        apiKeyInput = geminiApiKey
+        if (apiKeyState.text.toString() != geminiApiKey) {
+            apiKeyState.setTextAndPlaceCursorAtEnd(geminiApiKey)
+        }
     }
 
-    val hasCustomKey = apiKeyInput.isNotBlank()
+    val hasCustomKey = apiKeyState.text.isNotBlank()
     @Suppress("KotlinConstantConditions", "SimplifyBooleanWithConstants")
     val isDevKeyPresent = try {
         BuildConfig.GEMINI_API_KEY.isNotBlank() &&
@@ -254,23 +259,24 @@ internal fun AiConfigCard(
 
                     // API Key Input Field with Paste, Show/Hide and Clear Action Buttons
                     OutlinedTextField(
-                        value = apiKeyInput,
-                        onValueChange = { apiKeyInput = it },
+                        state = apiKeyState,
                         label = { Text(stringResource(R.string.ai_config_api_key_label)) },
                         placeholder = { Text(stringResource(R.string.ai_config_api_key_placeholder)) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("ai_api_key_input"),
                         shape = RoundedCornerShape(12.dp),
-                        singleLine = true,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        visualTransformation = if (showApiKey) VisualTransformation.None else PasswordVisualTransformation(),
+                        outputTransformation = if (showApiKey) null else OutputTransformation {
+                            replace(0, length, "\u2022".repeat(length))
+                        },
                         trailingIcon = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 // Clear API key button (visible when text is non-empty)
-                                if (apiKeyInput.isNotEmpty()) {
+                                if (apiKeyState.text.isNotEmpty()) {
                                     IconButton(
-                                        onClick = { apiKeyInput = "" },
+                                        onClick = { apiKeyState.clearText() },
                                         modifier = Modifier.testTag("clear_api_key_button")
                                     ) {
                                         Icon(
@@ -335,7 +341,7 @@ internal fun AiConfigCard(
                     ) {
                         Button(
                             onClick = {
-                                onSaveConfig(apiKeyInput.trim(), selectedModel.modelId)
+                                onSaveConfig(apiKeyState.text.toString().trim(), selectedModel.modelId)
                                 isExpanded = false
                             },
                             modifier = Modifier
