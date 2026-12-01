@@ -96,7 +96,6 @@ security-commons-compress = { group = "org.apache.commons", name = "commons-comp
 security-httpclient = { group = "org.apache.httpcomponents", name = "httpclient", version.ref = "httpclient" }
 security-httpcore = { group = "org.apache.httpcomponents", name = "httpcore", version.ref = "httpcore" }
 security-bcprov = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bouncycastle" }
-security-bcpkix = { group = "org.bouncycastle", name = "bcpkix-jdk18on", version.ref = "bouncycastle" }
 security-jose4j = { group = "org.bitbucket.b_c", name = "jose4j", version.ref = "jose4j" }
 security-jdom2 = { group = "org.jdom", name = "jdom2", version.ref = "jdom2" }
 
