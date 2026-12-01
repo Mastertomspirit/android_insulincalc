@@ -103,6 +103,15 @@ android {
     includeInApk = false
     includeInBundle = true
   }
+  packaging {
+    resources.excludes.add("META-INF/DEPENDENCIES")
+    resources.excludes.add("META-INF/LICENSE")
+    resources.excludes.add("META-INF/LICENSE.txt")
+    resources.excludes.add("META-INF/LICENSE.md")
+    resources.excludes.add("META-INF/NOTICE")
+    resources.excludes.add("META-INF/NOTICE.txt")
+    resources.excludes.add("META-INF/NOTICE.md")
+  }
 }
 
 // Configure Sonatype OSS Index Audit to scan dependencies for known vulnerabilities
@@ -120,7 +129,51 @@ secrets {
   defaultPropertiesFileName = ".env.spiritscorp"
 }
 
+// Force secure versions across ALL configurations (including internal AGP/lint configurations)
+configurations.configureEach {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "com.google.guava" && requested.name == "guava") {
+      useVersion(libs.versions.guava.get())
+    }
+    if (requested.group == "org.apache.commons") {
+      if (requested.name == "commons-lang3") {
+        useVersion(libs.versions.commonsLang3.get())
+      } else if (requested.name == "commons-compress") {
+        useVersion(libs.versions.commonsCompress.get())
+      }
+    }
+    if (requested.group == "org.apache.httpcomponents") {
+      if (requested.name == "httpclient" || requested.name == "httpmime") {
+        useVersion(libs.versions.httpclient.get())
+      } else if (requested.name == "httpcore") {
+        useVersion(libs.versions.httpcore.get())
+      }
+    }
+    if (requested.group == "org.bouncycastle") {
+      useVersion(libs.versions.bouncycastle.get())
+    }
+    if (requested.group == "org.bitbucket.b_c" && requested.name == "jose4j") {
+      useVersion(libs.versions.jose4j.get())
+    }
+    if (requested.group == "org.jdom" && requested.name == "jdom2") {
+      useVersion(libs.versions.jdom2.get())
+    }
+  }
+}
+
 dependencies {
+  // Transitive overwrite dependencies with vulnerability overrides tracked by Dependabot & Android Studio
+  implementation(libs.security.guava)
+  implementation(libs.security.commons.lang3)
+  implementation(libs.security.commons.compress)
+  implementation(libs.security.httpclient)
+  implementation(libs.security.httpcore)
+  implementation(libs.security.bcprov)
+  implementation(libs.security.bcpkix)
+  implementation(libs.security.jose4j)
+  implementation(libs.security.jdom2)
+
+  // Direct used Dependencies
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.compose.material.icons.core)
