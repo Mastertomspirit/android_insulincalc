@@ -1,0 +1,3 @@
+Insulin Rechner 1.4.1
+
+• Wichtiges Sicherheits- und Wartungsupdate für eine noch sicherere und stabilere Nutzung.
