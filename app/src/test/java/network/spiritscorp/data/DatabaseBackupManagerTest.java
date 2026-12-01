@@ -352,7 +352,7 @@ public class DatabaseBackupManagerTest {
         // Valid JSON with empty settings/logs should return non-null with empty list
         String emptyJson = "{\"version\": 1, \"settings\": {}, \"logs\": []}";
         Pair<UserSettings, List<CalculationLog>> parsedEmpty = backupManager.parseJson(emptyJson);
-        assertNull(parsedEmpty);
+        assertNotNull(parsedEmpty);
     }
 
     @Test
