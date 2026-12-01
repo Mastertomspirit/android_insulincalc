@@ -61,7 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import network.spiritscorp.R
+import network.spiritscorp.insulincalc.R
 import network.spiritscorp.model.GlucoseUnit
 import network.spiritscorp.ui.theme.AlertRed
 import network.spiritscorp.viewmodel.CalculatorUiState
@@ -82,7 +82,7 @@ import network.spiritscorp.viewmodel.CalculatorUiState
  * @param modifier Optional [Modifier] for configuring layout behavior.
  */
 @Composable
-fun GlucoseCorrectionCard(
+internal fun GlucoseCorrectionCard(
     uiState: CalculatorUiState,
     onToggleCorrection: () -> Unit,
     onGlucoseInputChange: (String) -> Unit,

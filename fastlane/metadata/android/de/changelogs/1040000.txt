@@ -1,0 +1,6 @@
+Insulin Rechner 1.4.0
+
+• Wiederherstellungsdialog bei beschädigter Datenbank oder fehlendem Schlüssel hinzugefügt (Backup-Import, Zurücksetzen oder Schließen).
+• Fail-Closed-Sicherheitsprüfungen für Android Keystore und SQLCipher-Schlüssel verbessert.
+• Kohlenhydrat-Eingabefeld leert sich beim Zurücksetzen nun komplett statt auf „0“ zu springen.
+• App-Stabilität und Zuverlässigkeit durch interne Verbesserungen weiter erhöht.

@@ -28,6 +28,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import network.spiritscorp.data.AppDatabase
+import network.spiritscorp.insulincalc.R
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -111,6 +112,10 @@ class LogbookComposeUiTest {
             .performScrollTo()
             .assertIsDisplayed("Save to Logbook button should be visible")
             .performClick()
+
+        // Wait a moment for db transactions
+        Thread.sleep(100)
+
     }
 
     @Test

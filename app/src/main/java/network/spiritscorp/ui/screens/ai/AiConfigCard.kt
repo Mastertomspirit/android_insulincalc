@@ -34,6 +34,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
@@ -72,14 +77,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import network.spiritscorp.R
-import androidx.compose.ui.text.input.VisualTransformation
+import network.spiritscorp.insulincalc.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import network.spiritscorp.BuildConfig
+import network.spiritscorp.insulincalc.BuildConfig
 import network.spiritscorp.ai.GeminiAiModel
-import network.spiritscorp.model.UserSettings
 import androidx.core.net.toUri
 
 /**
@@ -89,36 +91,35 @@ import androidx.core.net.toUri
  * from a dropdown menu, view the current configuration status, and open Google AI Studio
  * to obtain an API key.
  *
- * @param userSettings The current {@link UserSettings} object loaded from the database.
- * @param onSaveConfig Callback invoked when the user saves new configuration settings (apiKey, modelId).
- * @param modifier     Optional {@link Modifier} for styling and layout positioning.
+ * @param geminiAiModel The currently selected [GeminiAiModel] for AI requests.
+ * @param geminiApiKey  The stored Gemini API key string (empty if not yet configured).
+ * @param onSaveConfig  Callback invoked when the user saves new configuration settings (`apiKey`, `modelId`).
+ * @param modifier      Optional [Modifier] for styling and layout positioning.
  */
 @Composable
-fun AiConfigCard(
-    userSettings: UserSettings?,
+internal fun AiConfigCard(
+    geminiAiModel: GeminiAiModel,
+    geminiApiKey: String,
     onSaveConfig: (apiKey: String, modelId: String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     var isExpanded by remember { mutableStateOf(false) }
 
-    val savedApiKey = userSettings?.geminiApiKey ?: ""
-    val savedModelId = userSettings?.selectedAiModel ?: GeminiAiModel.GEMINI_3_5_FLASH_LITE
-
-    var apiKeyInput by remember { mutableStateOf(savedApiKey) }
-    var selectedModel by remember { mutableStateOf(savedModelId) }
+    var selectedModel by remember { mutableStateOf(geminiAiModel) }
+    val apiKeyState = rememberTextFieldState(geminiApiKey)
     var showApiKey by remember { mutableStateOf(false) }
     var dropdownExpanded by remember { mutableStateOf(false) }
 
-    // Sync state when userSettings load from DB
-    LaunchedEffect(userSettings) {
-        if (userSettings != null) {
-            apiKeyInput = userSettings.geminiApiKey
-            selectedModel = userSettings.selectedAiModel
+    // Sync state when Model or Api Key load from DB
+    LaunchedEffect(geminiAiModel, geminiApiKey) {
+        selectedModel = geminiAiModel
+        if (apiKeyState.text.toString() != geminiApiKey) {
+            apiKeyState.setTextAndPlaceCursorAtEnd(geminiApiKey)
         }
     }
 
-    val hasCustomKey = apiKeyInput.isNotBlank()
+    val hasCustomKey = apiKeyState.text.isNotBlank()
     @Suppress("KotlinConstantConditions", "SimplifyBooleanWithConstants")
     val isDevKeyPresent = try {
         BuildConfig.GEMINI_API_KEY.isNotBlank() &&
@@ -258,23 +259,24 @@ fun AiConfigCard(
 
                     // API Key Input Field with Paste, Show/Hide and Clear Action Buttons
                     OutlinedTextField(
-                        value = apiKeyInput,
-                        onValueChange = { apiKeyInput = it },
+                        state = apiKeyState,
                         label = { Text(stringResource(R.string.ai_config_api_key_label)) },
                         placeholder = { Text(stringResource(R.string.ai_config_api_key_placeholder)) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("ai_api_key_input"),
                         shape = RoundedCornerShape(12.dp),
-                        singleLine = true,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        visualTransformation = if (showApiKey) VisualTransformation.None else PasswordVisualTransformation(),
+                        outputTransformation = if (showApiKey) null else OutputTransformation {
+                            replace(0, length, "\u2022".repeat(length))
+                        },
                         trailingIcon = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 // Clear API key button (visible when text is non-empty)
-                                if (apiKeyInput.isNotEmpty()) {
+                                if (apiKeyState.text.isNotEmpty()) {
                                     IconButton(
-                                        onClick = { apiKeyInput = "" },
+                                        onClick = { apiKeyState.clearText() },
                                         modifier = Modifier.testTag("clear_api_key_button")
                                     ) {
                                         Icon(
@@ -339,7 +341,7 @@ fun AiConfigCard(
                     ) {
                         Button(
                             onClick = {
-                                onSaveConfig(apiKeyInput.trim(), selectedModel.modelId)
+                                onSaveConfig(apiKeyState.text.toString().trim(), selectedModel.modelId)
                                 isExpanded = false
                             },
                             modifier = Modifier

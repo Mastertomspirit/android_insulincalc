@@ -56,7 +56,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import network.spiritscorp.R
+import network.spiritscorp.insulincalc.R
 import network.spiritscorp.model.GlucoseUnit
 
 /**
@@ -74,7 +74,7 @@ import network.spiritscorp.model.GlucoseUnit
  * @param onToggleExpand           Callback invoked to toggle section expansion.
  */
 @Composable
-fun GlucoseCorrectionSection(
+internal fun GlucoseCorrectionSection(
     glucoseUnit: GlucoseUnit,
     onGlucoseUnitChange: (GlucoseUnit) -> Unit,
     targetGlucose: String,

@@ -50,7 +50,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import network.spiritscorp.R
+import network.spiritscorp.insulincalc.R
 import network.spiritscorp.model.CalculationLog
 import network.spiritscorp.util.DateTimeUtils
 import androidx.compose.ui.platform.LocalLocale
@@ -68,7 +68,7 @@ import kotlin.math.abs
  * @param onShareRequest Callback invoked when the user requests sharing of this log entry (e.g., via Share Intent).
  */
 @Composable
-fun LogbookItemCard(
+internal fun LogbookItemCard(
     log: CalculationLog,
     //TODO:  Workaround  use GlucoseUnit from log
     glucoseUnit: network.spiritscorp.model.GlucoseUnit,

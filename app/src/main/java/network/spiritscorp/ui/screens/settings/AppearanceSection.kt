@@ -57,7 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
-import network.spiritscorp.R
+import network.spiritscorp.insulincalc.R
 import network.spiritscorp.ui.theme.AppTheme
 
 /**
@@ -73,7 +73,7 @@ import network.spiritscorp.ui.theme.AppTheme
  * @param onToggleExpand       Callback invoked to toggle section expansion.
  */
 @Composable
-fun AppearanceSection(
+internal fun AppearanceSection(
     selectedTheme: AppTheme,
     onThemeSelected: (AppTheme) -> Unit,
     themeMode: AppTheme.Mode,

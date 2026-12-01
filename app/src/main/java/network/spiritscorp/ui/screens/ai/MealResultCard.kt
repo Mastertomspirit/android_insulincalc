@@ -56,16 +56,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import network.spiritscorp.R
+import network.spiritscorp.insulincalc.R
 import network.spiritscorp.ai.MealEstimateResult
 import network.spiritscorp.ui.components.toDisplayString
 
 /**
  * Result display card for AI meal estimation featuring ingredient breakdown,
  * interactive portion adjustments, insulin advisory notes, and one-tap transfer to calculator.
+ *
+ * @param result   The [MealEstimateResult] containing nutritional breakdown and estimated carbs.
+ * @param onApply  Callback invoked with total carbs, meal title, and notes when transferring to calculator.
+ * @param modifier Optional [Modifier] for layout styling and constraints.
  */
 @Composable
-fun MealResultCard(
+internal fun MealResultCard(
     result: MealEstimateResult,
     onApply: (Double, String, String) -> Unit,
     modifier: Modifier = Modifier

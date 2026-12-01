@@ -62,7 +62,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import network.spiritscorp.R
+import network.spiritscorp.insulincalc.R
 import network.spiritscorp.viewmodel.CalculatorUiState
 
 /**
@@ -79,7 +79,7 @@ import network.spiritscorp.viewmodel.CalculatorUiState
  * @param modifier Optional [Modifier] for configuring layout behavior.
  */
 @Composable
-fun MealNotesCard(
+internal fun MealNotesCard(
     uiState: CalculatorUiState,
     onMealTitleChange: (String) -> Unit,
     onNotesChange: (String) -> Unit,
