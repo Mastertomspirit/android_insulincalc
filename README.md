@@ -58,7 +58,7 @@ Eine moderne, datenschutzorientierte und intuitive Android-App zur schnellen und
 
 ## 🛠️ Technische Details & Architektur
 
-* **Version**: `1.4.0` (VersionCode: `1040000`)
+* **Version**: `1.4.1` (VersionCode: `1040100`)
 * **Programmiersprachen**: Kotlin (UI / Compose & Async) & Java 25 (Core Domain & Backend-Logik)
 * **Java-Laufzeit / Toolchain**: Java 25 (LTS)
 * **Android Gradle Plugin (AGP)**: `9.5.3` (optimiert für Gradle 9.9.2)
