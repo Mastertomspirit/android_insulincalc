@@ -1,0 +1,3 @@
+Insulin Calculator 1.4.1
+
+• Important security and maintenance update ensuring enhanced safety and stability.
