@@ -169,7 +169,6 @@ dependencies {
   implementation(libs.security.httpclient)
   implementation(libs.security.httpcore)
   implementation(libs.security.bcprov)
-  implementation(libs.security.bcpkix)
   implementation(libs.security.jose4j)
   implementation(libs.security.jdom2)
 
