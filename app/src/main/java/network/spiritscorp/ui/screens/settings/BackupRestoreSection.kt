@@ -138,7 +138,7 @@ internal fun BackupRestoreSection(
                 if (result.isSuccess) {
                     viewModel.showToast(result.message)
                 } else {
-                    viewModel.showToast(backupErrorImport + result.message)
+                    viewModel.showToast(backupErrorImport + " " + result.message)
                 }
             }
         }
