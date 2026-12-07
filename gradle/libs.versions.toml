@@ -27,7 +27,7 @@ secretsGradlePlugin = "2.0.1"
 jsonVersion = "20260814"
 sqlcipherAndroid = "4.20.0"
 material3 = "1.5.0"
-sonatypeScan = "4.2.0-01"
+sonatypeScan = "4.2.0-02"
 
 # Transitive security overrides tracked by Dependabot & Android Studio
 guava = "33.8.0-android"
