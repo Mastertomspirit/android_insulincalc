@@ -22,7 +22,11 @@ val localProperties = Properties().apply {
 kotlin {
   jvmToolchain(25)
 }
-
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(25)
+  }
+}
 android {
   namespace = "network.spiritscorp.insulincalc"
   compileSdk {
