@@ -93,6 +93,19 @@ enum class GeminiAiModel(
 
     companion object {
         /**
+         * Resolves a [GeminiAiModel] from a given enum name or model identifier string.
+         * Performs case-insensitive matching against known enum constant names, falling back to [fromModelId] for API model IDs.
+         *
+         * @param str The raw input string name or model ID.
+         * @return The matching [GeminiAiModel], or [GEMINI_3_5_FLASH_LITE] as the default fallback.
+         */
+        @JvmStatic
+        fun fromString(str: String?): GeminiAiModel {
+            if (str.isNullOrBlank()) return GEMINI_3_5_FLASH_LITE
+            return entries.find { it.name.equals(str.trim(), ignoreCase = true) } ?: fromModelId(str)
+        }
+
+        /**
          * Resolves a [GeminiAiModel] from a given model identifier string.
          *
          * Performs case-insensitive exact matching against known [modelId] values. If no exact match is found,
