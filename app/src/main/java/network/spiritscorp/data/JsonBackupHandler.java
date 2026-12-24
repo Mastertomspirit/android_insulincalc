@@ -225,16 +225,16 @@ public class JsonBackupHandler {
         settings.setNoonFactor(getDoubleFlexible(obj, 1.0, "noonFactor"));
         settings.setEveningFactor(getDoubleFlexible(obj, 1.2, "eveningFactor"));
         settings.setNightFactor(getDoubleFlexible(obj, 0.8, "nightFactor"));
-        settings.setDefaultCarbUnit(CarbUnit.valueOf(getStringFlexible(obj, "G_KH", "defaultCarbUnit")));
+        settings.setDefaultCarbUnit(CarbUnit.fromString(getStringFlexible(obj, CarbUnit.GRAMS.name(), "defaultCarbUnit")));
         settings.setBeGramsDivisor(getIntFlexible(obj, 12, "beGramsDivisor"));
-        settings.setGlucoseUnit(GlucoseUnit.valueOf(getStringFlexible(obj, "MG_DL", "glucoseUnit")));
+        settings.setGlucoseUnit(GlucoseUnit.fromString(getStringFlexible(obj, GlucoseUnit.MG_DL.name(), "glucoseUnit")));
         settings.setTargetGlucoseMgDl(getDoubleFlexible(obj, 120.0, "targetGlucoseMgDl"));
         settings.setCorrectionFactorMgDl(getDoubleFlexible(obj, 50.0, "correctionFactorMgDl"));
         settings.setRoundingStep(getDoubleFlexible(obj, 0.5, "roundingStep"));
         settings.setShowDisclaimer(getBooleanFlexible(obj, true, "showDisclaimer"));
-        settings.setSelectedTheme(AppTheme.valueOf(getStringFlexible(obj, "MEDICAL_TEAL", "selectedTheme")));
-        settings.setThemeMode(AppTheme.Mode.valueOf(getStringFlexible(obj, "SYSTEM", "themeMode")));
-        settings.setSelectedAiModel(GeminiAiModel.valueOf(getStringFlexible(obj, "GEMINI_FLASH_LITE_LATEST", "selectedAiModel")));
+        settings.setSelectedTheme(AppTheme.fromString(getStringFlexible(obj, AppTheme.MEDICAL_TEAL.name(), "selectedTheme")));
+        settings.setThemeMode(AppTheme.Mode.fromString(getStringFlexible(obj, AppTheme.Mode.SYSTEM.name(), "themeMode")));
+        settings.setSelectedAiModel(GeminiAiModel.fromString(getStringFlexible(obj, GeminiAiModel.GEMINI_3_5_FLASH_LITE.name(), "selectedAiModel")));
         return settings;
     }
 
@@ -344,11 +344,11 @@ public class JsonBackupHandler {
                     obj.optLong("timestamp", System.currentTimeMillis()),
                     obj.optString("mealTitle", "Mahlzeit"),
                     obj.optDouble("rawCarbInput", 0.0),
-                    CarbUnit.fromString(obj.optString("carbUnit", "GRAMS")),
+                    CarbUnit.fromString(obj.optString("carbUnit", CarbUnit.GRAMS.name())),
                     obj.optDouble("carbGrams", 0.0),
                     obj.optDouble("beValue", 0.0),
                     obj.optDouble("keValue", 0.0),
-                    TimeOfDay.fromString(obj.optString("timeOfDay", "MORNING")),
+                    TimeOfDay.fromString(obj.optString("timeOfDay", TimeOfDay.MORNING.name())),
                     obj.optDouble("insulinFactor", 1.0),
                     obj.optDouble("mealInsulin", 0.0),
                     obj.has("bloodGlucose") && !obj.isNull("bloodGlucose") ? obj.optDouble("bloodGlucose") : null,
