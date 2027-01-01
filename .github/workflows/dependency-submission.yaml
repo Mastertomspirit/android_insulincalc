@@ -1,7 +1,13 @@
 name: Dependency Submission
 on:
   push:
-
+    branches:
+      - main
+    paths:
+      - 'gradle/libs.versions.toml'
+      - '**/*.gradle.kts'
+      - '**/gradle.lockfile'
+      
 jobs:
   dependency-submission:
     runs-on: ubuntu-latest

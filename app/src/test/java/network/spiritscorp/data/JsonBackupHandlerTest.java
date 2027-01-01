@@ -252,6 +252,32 @@ class JsonBackupHandlerTest {
         );
     }
 
+    @Test
+    @DisplayName("parseJson: Invalid or unknown enum values in JSON settings gracefully fall back to defaults without failing")
+    void parseJsonInvalidEnumsFallbackTest() throws JSONException {
+        JSONObject root = new JSONObject();
+        root.put("version", 1);
+        root.put("app", "InsulinRechner");
+
+        JSONObject settingsObj = new JSONObject();
+        settingsObj.put("id", 1);
+        settingsObj.put("selectedTheme", "INVALID_THEME_NAME");
+        settingsObj.put("themeMode", "INVALID_THEME_MODE");
+        settingsObj.put("selectedAiModel", "INVALID_AI_MODEL_ID");
+        root.put("settings", settingsObj);
+
+        Pair<UserSettings, List<CalculationLog>> result = handler.parseJson(root.toString());
+        UserSettings settings = result.getFirst();
+
+        assertAll("Verify safe fallback defaults when invalid enums are provided in JSON settings",
+                () -> assertNotNull(result, "Parsed result pair must not be null"),
+                () -> assertNotNull(settings, "Parsed UserSettings must not be null"),
+                () -> assertEquals(AppTheme.MEDICAL_TEAL, settings.getSelectedTheme(), "Invalid theme should fallback to MEDICAL_TEAL"),
+                () -> assertEquals(AppTheme.Mode.SYSTEM, settings.getThemeMode(), "Invalid theme mode should fallback to SYSTEM"),
+                () -> assertEquals(GeminiAiModel.GEMINI_3_5_FLASH_LITE, settings.getSelectedAiModel(), "Invalid AI model should fallback to GEMINI_3_5_FLASH_LITE")
+        );
+    }
+
     // ==========================================
     // ROUNDTRIP TEST
     // ==========================================
